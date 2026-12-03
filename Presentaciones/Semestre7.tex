@@ -1,0 +1,957 @@
+\documentclass[compress,12pt]{beamer}
+
+\usetheme{Arguelles}
+
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage[pages=some]{background}
+
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usetikzlibrary{
+  babel,
+  arrows.meta,
+  calc,
+  positioning,
+  overlay-beamer-styles,
+  shadows.blur
+}
+\usetikzlibrary{decorations.pathmorphing}
+
+\tikzset{
+    visible on/.style={
+        alt={#1{}{opacity=0}}
+    }
+}
+
+\usepackage{amsmath,amssymb,latexsym,amscd} 
+\usepackage[all,cmtip]{xy}
+\usepackage{fancyhdr}
+\usepackage{mathalfa}
+\usepackage{mathrsfs}
+\usepackage{hyperref}
+\usepackage{ragged2e}
+\usepackage{wasysym}
+\usepackage[numbers]{natbib}
+
+% Colores para la diapositiva Top/Frm
+\definecolor{TopBlue}{RGB}{14,73,160}
+\definecolor{FrmGreen}{RGB}{15,120,45}
+\definecolor{TopLight}{RGB}{235,242,252}
+\definecolor{FrmLight}{RGB}{235,248,238}
+
+\pagenumbering{arabic}
+
+\DeclareMathOperator{\op}{op}
+\DeclareMathOperator{\pt}{pt}
+\DeclareMathOperator{\tp}{tp}
+\DeclareMathOperator{\Sp}{sp}
+\DeclareMathOperator{\SP}{Sp}
+\DeclareMathOperator{\Sob}{Sob}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\Fit}{Fit}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\Pth}{P}
+\DeclareMathOperator{\Vrm}{Vrm}
+\DeclareMathOperator{\Frm}{Frm}
+\DeclareMathOperator{\Top}{Top}
+\DeclareMathOperator{\Ord}{Ord}
+\DeclareMathOperator{\Obj}{Obj}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\CBA}{CBA}
+
+\title{Modificaciones de parches}
+\subtitle{y algunos axiomas de separación en la topología sin puntos}
+%\event{Seminario de álgebra, CUCEI}
+\date{7 de diciembre de 2026}
+\author{Juan Carlos Monter Cortés\\
+Director: Dr.~Luis Ángel Zaldívar Corichi}
+\institute{Universidad de Guadalajara}
+%\email{juan.monter2902@alumnos.udg.mx}
+
+%\homepage{www.mywebsite.com}
+%\github{JCmonter}
+
+\begin{document}
+
+
+%\frame[plain]{\titlepage}
+
+\begin{frame}[plain]
+\titlepage
+
+\vfill
+\begin{center}
+    \textcolor{white}{\scriptsize Investigación apoyada por SECIHTI-PROYECTO CBF2023-2024-2630}
+\end{center}
+\end{frame}
+
+%\begin{frame}{Contenido}
+%\tableofcontents
+%\end{frame}
+
+\section{Información preliminar}
+\begin{frame}
+\frametitle{Núcleos y cocientes}
+\begin{block}{Definición:}
+    Sea $A$ un marco. Decimos que:
+    \begin{enumerate}
+        \item<2-> $j\colon A\to A$ es un \emph{núcleo} si:
+        \[
+        a\leq j(a),\quad j(a\wedge b)=j(a)\wedge j(b),\quad j^2=j, \quad (a,b \in A).
+        \]
+        \item<3-> un marco $B$ es un \emph{cociente} de $A$ si 
+        \(
+        f\colon A\to B
+        \)
+        es un morfismo de marcos suprayectivo.
+    \end{enumerate}    
+\end{block}
+
+\onslide<4->{\begin{block}{Proposición:}
+    \begin{itemize}
+        \item<5-> El conjunto de todos los núcleos sobre $A$ ($NA$) es un marco.
+        \item<6-> Si $j\in NA$, $A_j=\{x\in A\mid j(x)=x\}$ es un cociente de  $A$.
+        \item<7-> El morfismo $j^*\colon A\to A_j$, dado por 
+        \(
+        j^*(x)=j(x),
+        \)
+        lo llamamos \emph{paso al cociente}.
+    \end{itemize}
+\end{block}}
+\end{frame}
+
+\begin{frame}{Filtros}
+\begin{block}{Definición:}
+    Sea $A$ un marco. Decimos que $F\subseteq A$ es un \emph{filtro} si:
+    \begin{enumerate}
+        \item $b\geq a\in F$, entonces $b\in F$.
+        \item $a,b \in F$, entonces $a\wedge b\in F$.
+    \end{enumerate}
+\end{block}
+\vspace{-0.15cm}
+\onslide<2->{\[
+\Fil(A)=\{F\subseteq A\mid F\text{ es un filtro de }A\}.
+\]}
+\onslide<3->{En particular, $F\in \Fil(A)$ es un \emph{filtros abierto} si:
+\[
+\bigvee D\in F\Rightarrow D\cap F\neq \emptyset,
+\]
+para todo $D\subseteq A$ dirigido.}
+\onslide<4->{\[
+A^\wedge=\{F\in \Fil(A)\mid F\text{ es abierto}\}.
+\]}
+\end{frame}
+
+\begin{frame}{Relación entre núcleos y filtros}
+    \(
+    j\in NA\longmapsto \nabla(j)=\{a\in A\mid j(a)=1\}\in \Fil(A).
+    \)
+    \onslide<2->{\begin{block}{Definición:}
+        Sean $j, k\in NA$ y $\nabla(j),\nabla(k)\in \Fil(A)$.
+        \[
+        j\sim k\iff \nabla(j)=\nabla(k)    
+        \]
+    \end{block}}
+    \onslide<3->{Si $F=\nabla(j)$, 
+    \(
+    k\in [\;j\;]\iff \nabla(k)=F.
+    \)}
+    \onslide<4->{\begin{block}{Proposición~\cite[Escardó (2003)]{escardo2003joins}:}
+    \begin{itemize}
+    \item<5-> Si $F\in A^\wedge$, entonces $F=\nabla(j)$ para algún $j\in NA$.
+    \item<6-> Si $F=\nabla(j)\in A^\wedge$, entonces $[\;j\;]=[v_F, w_F]$.
+    \end{itemize}
+    \end{block}}
+    \onslide<7->{Llamamos a $[v_F, w_F]$ \emph{intervalo de admisibilidad}.}
+\end{frame}
+
+\begin{frame}{Pares y ternas HM}
+Sea $A\in \Frm$ y $S=\pt A$. Denotamos a la familia de \emph{subconjuntos compactos saturados} de $S$ por 
+$\mathcal{Q}S$.
+
+\onslide<2->{\begin{block}{Teorema~\cite[Hofmann-Mislove-Johnstone (1979)]{hofmann2006local}:}
+    Si $A\in \Frm$ y $S=\pt A$, entonces
+    \[
+    F\in A^\wedge \longleftrightarrow Q\in \mathcal{Q}S
+    \]
+\end{block}}
+
+\onslide<3->{Considerando $A=\mathcal{O}S$ y $G\in \mathcal{O}S^\wedge$, por el Teorema HM
+\[
+G\longleftrightarrow Q.
+\]}
+
+\begin{itemize}
+    \item<4-> Llamamos a $(F, Q)$ un \emph{par HM}.
+    \item<5-> Llamamos a $(F, Q, G)$ una \emph{terna HM}.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Cocientes compactos}
+\begin{block}{Definición:}
+Sean $A$ un marco y $X\subseteq A$. Decimos que $A$ es \emph{compacto} si
+\[
+\bigvee X=1\Rightarrow \exists\; I\subseteq X\text{ finito tal que }\bigvee I=1,
+\]
+\end{block}
+
+\onslide<2->{\begin{block}{Teorema~\cite[Johnstone (1985)]{johnstone1985vietoris}:}
+\[
+    A_j \text{ compacto} \iff \nabla(j)\in A^\wedge.
+    \]
+\end{block}}
+
+\onslide<3->{En particular, si $F\in A^\wedge$, entonces 
+\[
+\forall \; j \in [v_F, w_F], \; A_j\text{ es compacto}.
+\]}
+\end{frame}
+
+\begin{frame}{Algunos hechos en teoría de retículas}
+    \begin{block}{Proposición:}
+    Sea $B\in CBA$ y $F\in \Fil(B)$. Entonces:
+    \begin{itemize}
+        \item<2-> Si $F\in B^\wedge$, entonces $F=\uparrow b$, con $b\in B$ (\cite[Lema 5.5.3, Lema 5.5.4]{sexton2003}).
+        \item<3-> $b\in B$ es compacto si y solo si $b$ es supremo finito de átomos (\cite[Corolario 17]{Erne1979}).
+        \item<4-> Si $B$ no tiene átomos, entonces $K(B)=\{0\}$, donde $K(B)$ es el conjunto de elementos compactos de $B$ .
+        \item<5-> Sea $F=\uparrow b$, con $b\in B$. $F\in B^\wedge$ si y solo si $b$ es compacto (\cite[Section 9.1]{Vickers1989}).
+    \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Axiomas de separación}
+    \onslide<2->{\small{
+    Sea $A$ un marco y $a, b\in A$ con $a\nleq b$. Decimos que $A$ es:
+    \begin{itemize}
+        \item $\mathbf{(reg)}$ si $\exists\; x,y\in A$ tal que
+        \[
+        a\vee x=1, \quad y\nleq b,\quad x\wedge y=0.
+        \]
+        \item $\mathbf{(fit)}$ si $\exists\; x,y\in A$ tal que 
+        \[
+        a\vee x=1,\quad y\nleq b,\quad x\wedge y\leq b.
+        \]
+        \item $\mathbf{(H)}$ si $\exists\; c\in A$ tal que 
+        \[
+        c\nleq a,\quad \neg c\nleq b,\quad a\neq 1.
+        \]
+        \item $\mathbf{(sfit)}$ si $\exists\; c\in A$ tal que 
+        \[
+        a\vee c=1\neq b\vee c.
+        \]
+        \item $\mathbf{(sH)}$ si $\Delta\colon A\oplus A\to A$, entonces $A_\Delta$ es un cociente cerrado.
+        \item $T_1$ si todo punto es máximo.
+    \end{itemize}}}
+\end{frame}
+
+
+\begin{frame}[fragile]{La jerarquía en Frm}
+
+En~\cite[p.~84]{picado2021separation}, se puede
+encontrar el siguiente diagrama:
+
+\[
+\begin{tikzcd}
+    && {\mathbf{(reg)}} && \\
+    {\uncover<2->{\mathbf{(fit)}}}
+    &&
+    {\uncover<2->{\mathbf{(sH)}}}
+    &&
+    {\uncover<2->{\mathbf{(H)}+\mathbf{(sfit)}}}
+    \\
+    {\uncover<2->{\mathbf{(sfit)}}}
+    &&
+    {\uncover<2->{T_1}}
+    &&
+    {\uncover<2->{\mathbf{(H)}}}
+    \arrow[Rightarrow, visible on=<3->,
+        from=1-3, to=2-1]
+    \arrow[Rightarrow, visible on=<3->,
+        from=1-3, to=2-3]
+    \arrow[Rightarrow, visible on=<3->,
+        from=1-3, to=2-5]
+    \arrow[Rightarrow, visible on=<3->,
+        from=2-1, to=3-1]
+    \arrow[Rightarrow, visible on=<3->,
+        from=2-3, to=3-3]
+    \arrow[Rightarrow, visible on=<3->,
+        from=2-3, to=3-5]
+    \arrow[Rightarrow, visible on=<3->,
+        from=2-5, to=3-1]
+    \arrow[Rightarrow, visible on=<3->,
+        from=2-5, to=3-5]
+    \arrow[Rightarrow, visible on=<3->,
+        from=3-5, to=3-3]
+    \arrow[squiggly, no head,
+        visible on=<4->,
+        from=2-1, to=2-3]
+    \arrow[squiggly, no head,
+        visible on=<4->,
+        from=2-1, to=3-3]
+    \arrow[squiggly, no head,
+        visible on=<4->,
+        from=2-1, to=3-5]
+    \arrow[squiggly, no head,
+        visible on=<4->,
+        from=2-3, to=2-5]
+    \arrow[squiggly, no head,
+        visible on=<4->,
+        from=3-1, to=2-3]
+    \arrow[squiggly, no head,
+        visible on=<4->,
+        from=3-1, to=3-3]
+\end{tikzcd}
+\]
+
+\begin{uncoverenv}<5->Las flechas 
+\[\begin{tikzcd}
+	P && R
+	\arrow[squiggly, no head, from=1-1, to=1-3]
+\end{tikzcd}\]
+representa incomparabilidad entre las propiedades $P$ y $R$.
+\end{uncoverenv}
+\end{frame}
+
+\section{El trabajo de Sexton y Simmons}
+\begin{frame}{El trabajo de Sexton y Simmons}
+    \begin{center}
+\includegraphics[width=0.6\textwidth]{Imagenes/Sexton2006.png}
+    \end{center}
+    \begin{center}
+\includegraphics[width=0.6\textwidth]{Imagenes/pointsexton.png}
+    \end{center}
+\end{frame}
+
+\begin{frame}{Ideas principales}
+En~\cite{sexton2006ordinal,sexton2006point,sexton2003}, Sexton y Simmons realizan lo siguiente:
+\begin{itemize}
+    \item<2-> Definen los espacios \emph{empaquetados, apilados y fuertemente apilados}.
+    \item<3-> Definen los marcos \emph{$\alpha$-eficientes} y \emph{$\alpha$-regulares}, donde $\alpha\in \Ord$.
+    \item<4-> Introducen una jerarquía estratificada de propiedades de separación.
+    \item<5-> Caracterizan la eficiencia de un marco mediante el empaquetamiento y apilamiento de su espacio de puntos.
+    \item<6-> Relacionan el apilamiento con los intervalos $[v_G, w_G]$.
+    \item<7-> Entre otras cosas más\ldots   
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Marcos eficientes}
+    \begin{block}{Definición:}
+        Sean $A\in \Frm$, $F\in A^\wedge$ y $\alpha\in \Ord$. Decimos que:
+        \begin{itemize}
+            \item<2-> $F$ es \emph{$\alpha$-eficiente} si
+            \[
+            d\vee x=1\quad \text{para todo }x\in F \text{ y } d=f_F^\alpha(0).
+            \]
+            \item<3-> $A$ es \emph{$\alpha$-eficiente} si cada $F$ es $\alpha$-eficiente.
+            \item<4-> $A$ es \emph{eficiente} si es $\alpha$-eficiente para algún ordinal $\alpha$.
+        \end{itemize}
+    \end{block}
+    \onslide<5->\[
+    T_2\Rightarrow 1\text{-eficiente}\Rightarrow\ldots\Rightarrow \alpha\text{-eficiente}\Rightarrow\ldots\Rightarrow T_1
+    \]
+\end{frame}
+
+\begin{frame}{Espacios apilados}
+    Sean $S\in \Top$ y $E\subseteq S$. Definimos 
+    \[
+    [E]\colon\mathcal{O}S\to \mathcal{O}S\qquad [E](U)=(E\cup U)^\circ.
+    \]
+
+    \onslide<2->{\begin{block}{Definición:}
+        Sean $S\in \Top$ y $(G, Q)$ un par HM. Decimos que $S$ es:
+        \begin{itemize}
+            \item<3-> \emph{fuertemente apilado} si $[Q']=v_G$ para todo par $(G,Q)$.
+            \item<4-> \emph{apilado} si $[Q'](\emptyset)=v_G(\emptyset)$ para todo par $(G,Q)$.
+        \end{itemize}
+    \end{block}}
+    \onslide<5->\[
+    \text{f.~apilado}\Rightarrow\text{apilado},\quad A\text{ eficiente}\Leftrightarrow S \text{ apilado y empaquetado}. 
+    \]
+\end{frame}
+
+\section{Propiedades de separación inducidas por cocientes compactos}
+\begin{frame}{Eficiencia y KC}
+Recordemos que $A_j$ es compacto si y solo si $j\in [v_F,w_F]$ para algún $F\in A^\wedge$.
+\onslide<2->{\begin{block}{Teorema~\cite[Sexton-Simmons (2003)]{sexton2003}:}
+    $A$ es eficiente si y solo si
+    \[
+    v_F=u_d\qquad (d=v_F(0),\; F\in A^\wedge).
+    \]
+\end{block}}
+
+\onslide<3->{\begin{block}{Definición:}
+    Un marco $A$ es \emph{KC} si
+    \[j=u_{j(0)}
+    \qquad
+    \forall\; F\in A^\wedge\;\text{ y }\; j\in [v_F, w_F].
+    \]
+\end{block}}
+\onslide<4->\[
+\text{KC}\Rightarrow \text{Efc}.
+\]
+\end{frame}
+
+\begin{frame}[fragile]{Nociones de apilamiento}
+\[
+\begin{tikzcd}
+    A & A \\
+    {\uncover<2->{\mathcal{O}S}} & {\uncover<2->{\mathcal{O}S}}
+    \arrow["{v_F}", from=1-1, to=1-2]
+    \arrow["{v_G}"', visible on=<2->,
+        from=2-1, to=2-2]
+    \arrow["{\mathcal{U}}"',
+        visible on=<3->, from=1-1, to=2-1]
+    \arrow["{\mathcal{U}_*}"',
+        visible on=<4->, from=2-2, to=1-2]
+\end{tikzcd}
+\]
+
+\onslide<5->{\begin{block}{Definición:}
+    Decimos que un marco $A$ es:
+    \begin{itemize}
+        \item<6-> \emph{fuertemente apilado} si $v_F=\mathcal{U}_*\circ [Q']\circ \mathcal{U}$ para todo $(F,Q)$.
+        \item<7-> \emph{apialdo} si $v_F(0)=(\mathcal{U}_*\circ [Q']\circ \mathcal{U})(0)$ para todo $(F,Q)$.
+        \item<8-> \emph{debilmente apilado} si $v_F=\mathcal{U}_*\circ v_G\circ \mathcal{U}$ para todo $(F,Q)$.
+    \end{itemize}
+\end{block}}
+\onslide<9->\[
+\text{Ap.}\Leftarrow\text{F.Ap.}\Rightarrow\text{D.Ap.}
+\]
+\end{frame}
+
+
+\begin{frame}{¿Qué nos dicen las propiedades?}
+\begin{uncoverenv}<1->
+\begin{itemize}
+    \item \textbf{Eficiencia:}
+    los núcleos $v_F$ son cerrados.
+    \[
+        v_F=u_{v_F(0)}.
+    \]
+    \item \textbf{KC:}
+    todos los núcleos asociados a
+    cocientes compactos son cerrados.
+    \[
+        j=u_{j(0)},
+        \qquad j\in[v_F,w_F].
+    \]
+\end{itemize}
+
+\end{uncoverenv}
+\begin{uncoverenv}<2->
+
+\begin{itemize}
+    \item \textbf{Apilado:}
+    identificación en el elemento $0$.
+    \[
+        v_F(0)=
+        (\mathcal U_*\circ [Q']\circ \mathcal U)(0).
+    \]
+    \item \textbf{Fuertemente apilado:}
+    identificación de los núcleos.
+    \[
+        v_F=\mathcal U_*\circ[Q']\circ\mathcal U.
+    \]
+\end{itemize}
+\end{uncoverenv}
+
+\end{frame}
+
+\begin{frame}{Ejemplo 1:}
+    Sean $B\in\CBA$ sin átomos no trivial y $\mathbf{2}=\{0<1\}$. Definimos
+    \[
+    A=B\times 2
+    \]
+    \begin{block}{Observaciones:}
+    El marco $A$ satisface las siguientes propiedades:
+    \begin{enumerate}
+        \item Es KC
+        \item Satisface $\mathbf{(H)}$
+        \item Es fuertemente apilado
+        \item No es espacial
+    \end{enumerate}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Ejemplo 2:}
+    Sean $B\in \CBA$ sin átomos no trivial y $e=1_B$. Consideremos $\omega\notin B$ y definimos
+    \[
+    D=B\cup \{\omega\},\qquad\text{donde }\omega=1_D.
+    \] 
+    \begin{block}{Observaciones:}
+    El marco $D$ satisface las siguientes propiedades:
+    \begin{enumerate}
+         \item Es KC.
+         \item No satisface $\mathbf{(reg)}$, $\mathbf{(sH)}$, $\mathbf{(sfit)}$.
+         \item No es fuertemente apilado.
+         \item Es compacto.
+    \end{enumerate}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Ejemplo 3:}
+Sean $I=[0,1]$ y $A=\mathcal{O}(I)$. Definimos
+\[
+\tilde{A}=\{(u,v)\in A\times A_{\neg\neg}\mid u\leq v\}. 
+\]
+\begin{block}{Observaciones:}
+    El marco $\tilde{A}$ satisface las siguientes propiedades:
+    \begin{enumerate}
+        \item Satisface $\mathbf{(H)}$.
+        \item No es fuertemente apilado.
+        \item No es espacial.
+        \item No satisface $\mathbf{(sfit)}$.
+    \end{enumerate}
+\end{block}
+\end{frame}
+
+\begin{frame}{Ejemplo 4:}
+    Consideremos $C=\{(a,b)\in B\times B \mid a\leq b\}$, donde $B\in \CBA$ sin átomos no trivial y $1_C=(1_B, 1_B)$. Definimos
+    \[
+    A=C\cup\{\omega\},\qquad\text{donde }\omega=1_A.
+    \]  
+    \begin{block}{Observaciones:}
+        El marco $A$ satisface las siguientes propiedades:
+        \begin{enumerate}
+            \item Es eficiente.
+            \item No es $KC$ ni fuertemente apilado.
+        \end{enumerate}
+    \end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Relación con los axiomas clásicos}
+\begin{block}{Proposición:}
+Existen marcos fuertemente apilados que no son $T_1$. Existen marcos $\mathbf{(H)}$ que no son apilados.
+\end{block}
+
+\[
+\begin{tikzcd}
+    {\uncover<2->{\text{F.Ap.}}}
+    &&
+    {\uncover<2->{\mathbf{(H)}}}
+    \\
+    {\uncover<2->{\text{Ap.}}}
+    &&
+    {\uncover<2->{T_1}}
+    \arrow[Rightarrow, visible on=<3->,
+        from=1-1, to=2-1]
+    \arrow[Rightarrow, visible on=<3->,
+        from=1-3, to=2-3]
+    \arrow[squiggly, no head,
+        visible on=<4->, from=1-1, to=1-3]
+    \arrow[squiggly, no head,
+        visible on=<4->, from=1-1, to=2-3]
+    \arrow[squiggly, no head,
+        visible on=<4->, from=1-3, to=2-1]
+    \arrow[squiggly, no head,
+        visible on=<4->, from=2-1, to=2-3]
+\end{tikzcd}
+\]
+\end{frame}
+
+\begin{frame}{Apilamiento, $T_1$ y sobriedad}
+\onslide<2->\begin{block}{Proposición~\cite[Sexton-Simmons (2003)]{sexton2003}}
+$S\in Top$ es $T_1$ y fuertemente apilado si y solo si $v_G=w_G$.    
+\end{block}
+
+\onslide<3->\begin{block}{Teorema~\cite[Simmons (2004)]{simmons2004vietoris}}
+Sea $S\in \Top$ sobrio. $S$ es $T_1$ y apilado si y solo si $v_G(\emptyset)=w_G(\emptyset)$.    
+\end{block}
+
+\onslide<4->\begin{block}{Teorema~\cite[Sexton-Simmons (2006)]{sexton2006ordinal}}
+    Si $S\in \Top$ es $T_1$ y apialdo, entonces $S$ es sobrio.
+\end{block}
+\end{frame}
+
+
+\begin{frame}{Apilamiento en marcos $T_1$}
+
+\begin{uncoverenv}<1->
+\begin{block}{Proposición}
+Sea $A$ un marco $T_1$. Entonces:
+\begin{enumerate}
+    \item $A$ es apilado si y solo si
+    \(
+        v_F(0)=w_F(0)
+    \) para todo $F\in A^\wedge$.
+    \item $A$ es fuertemente apilado si y solo si
+    \(
+        v_F=w_F
+    \) para todo $F\in A^\wedge$.
+\end{enumerate}
+\end{block}
+\end{uncoverenv}
+\begin{uncoverenv}<2->
+\begin{block}{Teorema}
+Existen marcos $T_1$ y apilados
+que \alert<3->{no son espaciales}.
+\end{block}
+\end{uncoverenv}
+\begin{uncoverenv}<4->
+\begin{block}{Proposición}
+Si $A$ es un marco $T_1$ y fuertemente
+apilado, entonces \alert<5->{todo cociente compacto
+de $A$ es espacial}.
+\end{block}
+\end{uncoverenv}
+
+\end{frame}
+
+\begin{frame}[fragile]{KC y los axiomas clásicos}
+
+\begin{block}{Proposición}
+Las siguientes afirmaciones se cumplen:
+\begin{enumerate}
+    \item $\mathbf{(sH)}\Rightarrow
+          \mathrm{KC}\Rightarrow T_1$.
+    \item Existen marcos KC que no son
+          $\mathbf{(reg)}$.
+    \item Existen marcos KC que no son
+          $\mathbf{(sfit)}$.
+\end{enumerate}
+\end{block}
+
+\[
+\begin{tikzcd}
+    {\uncover<2->{\mathbf{(reg)}}}
+    &
+    {\uncover<2->{\mathbf{(sH)}}}
+    &
+    {\uncover<2->{\text{KC}}}
+    &
+    {\uncover<2->{\text{Efc}}}
+    &
+    {\uncover<2->{T_1}}
+    \\
+    &
+    {\uncover<2->{\mathbf{(fit)}}}
+    &
+    {\uncover<2->{\mathbf{(sfit)}}}
+    \arrow[Rightarrow, visible on=<3->,
+        from=1-1, to=1-2]
+    \arrow[Rightarrow, visible on=<3->,
+        from=1-1, to=2-2]
+    \arrow[Rightarrow, visible on=<3->,
+        from=1-2, to=1-3]
+    \arrow[Rightarrow, visible on=<3->,
+        from=1-3, to=1-4]
+    \arrow[Rightarrow, visible on=<3->,
+        from=1-4, to=1-5]
+    \arrow[Rightarrow, visible on=<3->,
+        from=2-2, to=2-3]
+    \arrow[squiggly, no head,
+        visible on=<4->, from=1-2, to=2-2]
+    \arrow[squiggly, no head,
+        visible on=<4->, from=1-2, to=2-3]
+    \arrow[blue, squiggly, no head,
+        visible on=<4->, from=1-3, to=2-2]
+    \arrow[blue, squiggly, no head,
+        visible on=<4->, from=1-3, to=2-3]
+    \arrow[blue, squiggly, no head,
+        visible on=<4->, from=1-4, to=2-3]
+    \arrow[squiggly, no head,
+        visible on=<4->, from=1-5, to=2-3]
+    \arrow[squiggly, no head,
+        visible on=<4->, from=2-2, to=1-5]
+\end{tikzcd}
+\]
+
+\end{frame}
+
+
+\begin{frame}{Interacción entre las propiedades}
+
+\begin{uncoverenv}<2->
+\begin{block}{Coincidencia de propiedades}
+\begin{itemize}
+    \item Bajo KC, apilamiento y apilamiento fuerte
+    coinciden.
+    \item Si $A$ es espacial, KC y eficiencia
+    coinciden.
+\end{itemize}
+\end{block}
+\end{uncoverenv}
+\begin{uncoverenv}<3->
+\begin{block}{Condiciones para el apilamiento fuerte}
+\[
+\begin{aligned}
+\mathrm{Efc}+\mathrm{D.Ap.}
+    &\Rightarrow \mathrm{F.Ap.},\\
+\mathrm{KC}+\mathbf{(sfit)}
+    &\Rightarrow \mathrm{F.Ap.}
+\end{aligned}
+\]
+\end{block}
+\end{uncoverenv}
+\begin{uncoverenv}<4->
+\begin{block}{Condiciones para KC}
+\[
+\begin{aligned}
+\mathrm{Efc}+\mathrm{F.Ap.}
+    &\Rightarrow \mathrm{KC},\\
+\mathrm{Efc}+\mathbf{(fit)}
+    &\Rightarrow \mathrm{KC}.
+\end{aligned}
+\]
+\end{block}
+\end{uncoverenv}
+
+\end{frame}
+
+\begin{frame}[fragile]{Eficiencia y apilamiento}
+
+\begin{block}{Teorema}
+Existen marcos eficientes no espaciales
+que no son KC ni fuertemente apilados.
+\end{block}
+
+\[
+\begin{tikzcd}
+    {\uncover<2->{\mathbf{(reg)}}}
+    &&
+    {\uncover<2->{\mathbf{(sfit)}+\text{KC}}}
+    \\
+    {\uncover<2->{\text{KC}}}
+    &&
+    {\uncover<2->{\text{F.Ap.}}}
+    \\
+    {\uncover<2->{\text{Efc}}}
+    &&
+    {\uncover<2->{\text{Ap.}}}
+    \arrow[Rightarrow, visible on=<3->,
+        from=1-1, to=1-3]
+    \arrow[Rightarrow, visible on=<3->,
+        from=1-1, to=2-1]
+    \arrow[Rightarrow, visible on=<3->,
+        from=1-3, to=2-3]
+    \arrow[Rightarrow, visible on=<3->,
+        from=2-1, to=3-1]
+    \arrow[Rightarrow, visible on=<3->,
+        from=2-3, to=3-3]
+    \arrow[squiggly, no head,
+        visible on=<4->, from=2-1, to=2-3]
+    \arrow[squiggly, no head,
+        visible on=<4->, from=2-1, to=3-3]
+    \arrow[squiggly, no head,
+        visible on=<4->, from=2-3, to=3-1]
+    \arrow[squiggly, no head,
+        visible on=<4->, from=3-1, to=3-3]
+\end{tikzcd}
+\]
+
+\end{frame}
+
+\begin{frame}[fragile,plain]{Agregando las nuevas propiedades}
+\[
+\begin{tikzcd}[column sep=small, row sep=small]
+    &&& {\mathbf{(reg)}} &&& \\
+    {\mathbf{(fit)}} &&&
+    {\mathbf{(sH)}} &
+    {\mathbf{(H)}} &&
+    {\mathbf{(sH)}+\mathbf{(sfit)}} \\
+    &&& {\text{KC}} &&&
+    {\text{KC}+\mathbf{(sfit)}} \\
+    {\mathbf{(sfit)}} &&&
+    {\text{Efc}} &&&
+    {\text{F.Ap.}} \\
+    &&& {T_1} &&&
+    {\text{Ap.}}
+    % Implicaciones clasicas
+    \arrow[Rightarrow, visible on=<2->, from=1-4, to=2-1]
+    \arrow[Rightarrow, visible on=<2->, from=1-4, to=2-4]
+    \arrow[Rightarrow, visible on=<2->, from=1-4, to=2-7]
+    \arrow[Rightarrow, visible on=<2->, from=2-1, to=4-1]
+    \arrow[Rightarrow, visible on=<2->, from=2-1, to=5-4]
+    \arrow[Rightarrow, visible on=<2->, from=2-4, to=2-5]
+    \arrow[Rightarrow, visible on=<2->, from=2-5, to=5-4]
+    \arrow[Rightarrow, visible on=<2->, from=2-7, to=2-5]
+    % Incomparabilidades clasicas
+    \arrow[squiggly, no head, visible on=<3->, from=2-1, to=2-4]
+    \arrow[squiggly, no head, visible on=<3->, from=4-1, to=2-4]
+    \arrow[squiggly, no head, visible on=<3->, from=4-1, to=5-4]
+    % Implicaciones nuevas
+    \arrow[blue, Rightarrow, visible on=<4->, from=2-4, to=3-4]
+    \arrow[blue, Rightarrow, visible on=<4->, from=2-7, to=3-4]
+    \arrow[blue, Rightarrow, visible on=<4->, from=2-7, to=3-7]
+    \arrow[blue, Rightarrow, visible on=<4->, from=3-4, to=4-4]
+    \arrow[blue, Rightarrow, visible on=<4->, from=3-7, to=4-4]
+    \arrow[blue, Rightarrow, visible on=<4->, from=3-7, to=4-7]
+    \arrow[blue, Rightarrow, visible on=<4->, from=4-4, to=5-4]
+    \arrow[blue, Rightarrow, visible on=<4->, from=4-7, to=5-7]
+    % Incomparabilidades nuevas
+    \arrow[blue, squiggly, no head, visible on=<5->, from=2-1, to=3-4]
+    \arrow[blue, squiggly, no head, visible on=<5->, from=2-5, to=4-7]
+    \arrow[blue, squiggly, no head, visible on=<5->, from=2-5, to=5-7]
+    \arrow[blue, squiggly, no head, visible on=<5->, from=3-4, to=4-7]
+    \arrow[blue, squiggly, no head, visible on=<5->, from=3-4, to=5-7]
+    \arrow[blue, squiggly, no head, visible on=<5->, from=4-1, to=3-4]
+    \arrow[blue, squiggly, no head, visible on=<5->, from=4-1, to=4-4]
+    \arrow[blue, squiggly, no head, visible on=<5->, from=4-4, to=4-7]
+    \arrow[blue, squiggly, no head, visible on=<5->, from=4-7, to=5-4]
+    \arrow[blue, squiggly, no head, visible on=<5->, from=5-7, to=5-4]
+\end{tikzcd}
+\]
+\begin{uncoverenv}<6->
+\[
+\begin{tikzcd}[column sep=small]
+    {\text{Efc}+\mathbf{(fit)}} &
+    {\text{KC}} &
+    {\text{Efc}+\text{F.Ap.}} \\
+    {\text{KC}+\mathbf{(sfit)}} &
+    {\text{F.Ap.}} &
+    {\text{Efc}+\text{D.Ap.}}
+    \arrow[blue, Rightarrow, from=1-1, to=1-2]
+    \arrow[blue, Rightarrow, from=1-3, to=1-2]
+    \arrow[blue, Rightarrow, from=2-1, to=2-2]
+    \arrow[blue, Rightarrow, from=2-3, to=2-2]
+\end{tikzcd}
+\]
+\end{uncoverenv}
+\end{frame}
+
+
+\begin{frame}{Conservatividad}
+
+\begin{uncoverenv}<1->
+\[
+\begin{gathered}
+\text{Espacio fuertemente apilado}\\
+\text{Espacio apilado}
+\end{gathered}
+\]
+\end{uncoverenv}
+\begin{uncoverenv}<2->
+\[
+\Updownarrow
+\]
+\[
+\begin{gathered}
+\text{Marco de abiertos fuertemente apilado}\\
+\text{Marco de abiertos apilado}
+\end{gathered}
+\]
+\end{uncoverenv}
+
+\begin{uncoverenv}<3->
+\begin{block}{Proposición}
+Sea $S\in\Top$. Entonces:
+\begin{enumerate}
+    \item $S$ es fuertemente apilado si y solo si
+    $\mathcal{O}S$ es fuertemente apilado.
+    \item $S$ es apilado si y solo si
+    $\mathcal{O}S$ es apilado.
+\end{enumerate}
+\end{block}
+\end{uncoverenv}
+
+\end{frame}
+
+\begin{frame}{Herencia y preservación}
+
+\begin{uncoverenv}<1->
+Una propiedad $P$ es hereditaria 
+si, para todo marco $A$ que satisface
+$P$ y todo núcleo $j$ sobre $A$,
+el cociente $A_j$ también satisface $P$.
+\end{uncoverenv}
+
+\begin{uncoverenv}<2->
+\begin{block}{Proposición}
+Las propiedades KC, eficiencia y
+apilamiento fuerte son hereditarias.
+\end{block}
+\end{uncoverenv}
+
+\begin{uncoverenv}<3->
+\begin{block}{Teorema}
+\begin{enumerate}
+    \item La eficiencia se preserva bajo coproductos.
+    \item KC no se preserva bajo coproductos.
+\end{enumerate}
+\end{block}
+\end{uncoverenv}
+
+\begin{uncoverenv}<4->
+\begin{block}{Corolario}
+La subcategoría de marcos eficientes es
+coreflexiva en $\Frm$.
+\end{block}
+\end{uncoverenv}
+
+\end{frame}
+
+
+\begin{frame}{Conclusiones}
+\begin{uncoverenv}<1->
+\begin{block}{Conclusiones}
+\begin{itemize}
+    \item Los cocientes compactos permiten estudiar
+    nuevas propiedades de separación en marcos.
+
+    \item Se establecieron relaciones entre
+    eficiencia, KC, apilamiento y los axiomas
+    clásicos de separación.
+
+    \item Se analizaron propiedades de herencia,
+    preservación y conservatividad.
+\end{itemize}
+\end{block}
+\end{uncoverenv}
+
+\begin{uncoverenv}<2->
+\begin{center}
+\emph{Los cocientes compactos ofrecen una vía
+para comprender los axiomas de separación
+desde una perspectiva libre de puntos.}
+\end{center}
+\end{uncoverenv}
+
+\end{frame}
+
+\begin{frame}{Perspectivas}
+    \begin{uncoverenv}<2->
+\begin{block}{Perspectivas}
+\begin{itemize}
+    \item Profundizar en la interacción de
+    $\mathbf{(H)}$ con KC, eficiencia y
+    las nociones de apilamiento.
+
+    \item Identificar nuevas implicaciones
+    e incomparabilidades entre las
+    propiedades estudiadas.
+
+    \item Explorar otras construcciones
+    categóricas que permitan comprender
+    mejor estas propiedades.
+\end{itemize}
+\end{block}
+\end{uncoverenv}
+\end{frame}
+
+\End
+
+\begin{frame}[allowframebreaks]
+\bibliographystyle{plainnat}
+%\bibliographystyle{plain}
+%\bibliographystyle{amsalpha}
+\bibliography{research2}
+\end{frame}
+
+\begin{frame}[plain,standout]
+    \centering
+
+    {\Huge\bfseries
+    \smiley¡Muchas gracias!\smiley
+
+    \scalebox{4}{\faGithub}\par\bigskip
+    }
+
+    {\fontsize{8}{10}\selectfont
+    \url{https://github.com/JCmonter/Apuntes/tree/main/Presentaciones}
+    }
+
+\end{frame}
+
+\end{document}
